@@ -24,7 +24,7 @@ import org.apache.jena.query.ReadWrite;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdfconnection.RDFConnection;
 import org.apache.jena.rdfconnection.RDFConnectionFuseki;
-import org.apache.jena.tdb.TDBFactory;
+import org.apache.jena.tdb2.TDB2Factory;
 import org.apache.jena.vocabulary.RDFS;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -43,7 +43,7 @@ public class SchemaExporter {
 
     public void exportSchema() {
         switch (repoType) {
-            case JenaOntoDriverProperties.TDB:
+            case JenaOntoDriverProperties.TDB2:
                 exportToTDB();
                 break;
             case JenaOntoDriverProperties.FUSEKI:
@@ -55,7 +55,7 @@ public class SchemaExporter {
     }
 
     private void exportToTDB() {
-        final Dataset ds = TDBFactory.createDataset(repoUrl);
+        final Dataset ds = TDB2Factory.connectDataset(repoUrl);
         try {
             ds.begin(ReadWrite.WRITE);
             export(ds);

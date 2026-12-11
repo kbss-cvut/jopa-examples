@@ -23,7 +23,7 @@ REST API to work with [Jackson](https://github.com/FasterXML/jackson) as most Sp
 ### Persistence Setup
 
 The persistence is set up in `cz.cvut.kbss.jopa.example08.persistence.PersistenceFactory`. Repository type and location is specified
-in `application.properties` - either Fuseki or TDB storage can be selected.
+in `application.properties` - either Fuseki or TDB2 storage can be selected.
 
 ### Declarative Transactions
 

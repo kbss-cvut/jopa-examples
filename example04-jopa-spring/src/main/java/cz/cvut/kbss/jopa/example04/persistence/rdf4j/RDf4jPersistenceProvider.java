@@ -20,6 +20,7 @@ package cz.cvut.kbss.jopa.example04.persistence.rdf4j;
 import cz.cvut.kbss.jopa.example04.model.Student;
 import cz.cvut.kbss.jopa.model.EntityManager;
 import cz.cvut.kbss.jopa.model.EntityManagerFactory;
+import jakarta.annotation.PostConstruct;
 import org.eclipse.rdf4j.repository.Repository;
 import org.eclipse.rdf4j.repository.RepositoryException;
 import org.eclipse.rdf4j.repository.config.RepositoryConfigException;
@@ -32,7 +33,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 
-import javax.annotation.PostConstruct;
 import java.net.URI;
 
 @Configuration
@@ -63,7 +63,7 @@ public class RDf4jPersistenceProvider {
             this.repository = RepositoryProvider.getRepository(repoUrl);
             assert repository.isInitialized();
         } catch (RepositoryException | RepositoryConfigException e) {
-            LOG.error("Unable to connect to RDF4J repository at " + repoUrl, e);
+            LOG.error("Unable to connect to RDF4J repository at {}", repoUrl, e);
         }
     }
 
@@ -74,12 +74,9 @@ public class RDf4jPersistenceProvider {
      * org.eclipse.rdf4j.repository.config.RepositoryConfig} for the repo, so we rather let JOPA do it for us.
      */
     private void forceRepoInitialization() {
-        final EntityManager em = emf.createEntityManager();
-        try {
+        try (EntityManager em = emf.createEntityManager()) {
             // The URI doesn't matter, we just need to trigger repository connection initialization
             em.find(Student.class, URI.create("http://unknown"));
-        } finally {
-            em.close();
         }
     }
 }
