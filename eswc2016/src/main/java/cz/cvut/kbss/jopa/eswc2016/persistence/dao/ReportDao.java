@@ -27,7 +27,9 @@ import cz.cvut.kbss.jopa.model.descriptors.EntityDescriptor;
 import cz.cvut.kbss.ontodriver.model.LangString;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigInteger;
 import java.net.URI;
+import java.time.OffsetDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -78,18 +80,17 @@ public class ReportDao extends BaseDao<Report> {
     }
 
     public List<ReportDto> findAllDtos() {
-        final EntityManager em = entityManager();
-        try {
+        try (EntityManager em = entityManager()) {
             final List<?> reports = em
                     .createNativeQuery("SELECT ?r ?key ?aTitle ?aDate (count(?record) as ?recordCount) WHERE {" +
-                            "?r a ?type ;" +
-                            "?hasKey ?key ;" +
-                            "?hasRecord ?record ." +
-                            "?r ?documents ?audit ." +
-                            "?audit ?hasTitle ?aTitle ." +
-                            "?audit ?date ?aDate ." +
-                            "} GROUP BY ?r ?key ?aTitle ?aDate \n" +
-                            "HAVING (?recordCount > 0)")
+                                               "?r a ?type ;" +
+                                               "?hasKey ?key ;" +
+                                               "?hasRecord ?record ." +
+                                               "?r ?documents ?audit ." +
+                                               "?audit ?hasTitle ?aTitle ." +
+                                               "?audit ?date ?aDate ." +
+                                               "} GROUP BY ?r ?key ?aTitle ?aDate \n" +
+                                               "HAVING (?recordCount > 0)")
                     .setParameter("type", URI.create(Vocabulary.s_c_report))
                     .setParameter("hasKey", URI.create(Vocabulary.s_p_identifier))
                     .setParameter("hasRecord", URI.create(Vocabulary.s_p_has_documentation_part))
@@ -102,12 +103,10 @@ public class ReportDao extends BaseDao<Report> {
                 dto.setId(row[0].toString());
                 dto.setIdentifier((Long) row[1]);
                 dto.setAuditTitle(((LangString) row[2]).getValue());
-                dto.setAuditDate((Date) row[3]);
-                dto.setRecordCount((Integer) row[4]);
+                dto.setAuditDate(Date.from(((OffsetDateTime) row[3]).toInstant()));
+                dto.setRecordCount(((BigInteger) row[4]).intValue());
                 return dto;
             }).collect(Collectors.toList());
-        } finally {
-            em.close();
         }
     }
 }

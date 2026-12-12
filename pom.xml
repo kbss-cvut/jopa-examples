@@ -34,6 +34,7 @@
         <cz.cvut.kbss.jopa.version>3.1.0</cz.cvut.kbss.jopa.version>
         <cz.cvut.kbss.jb4jsonld.version>0.19.1</cz.cvut.kbss.jb4jsonld.version>
         <org.eclipse.rdf4j.version>6.1.0</org.eclipse.rdf4j.version>
+        <org.slf4j.version>2.0.20</org.slf4j.version>
         <ch.qos.logback.version>1.6.8</ch.qos.logback.version>
         <com.github.galigator.openllet.version>2.6.5</com.github.galigator.openllet.version>
         <com.github.ledsoft.jopa-spring-transactions.version>0.6.0</com.github.ledsoft.jopa-spring-transactions.version>
@@ -41,6 +42,16 @@
         <org.springframework.version>7.1.0</org.springframework.version>
         <org.springframework.boot.version>4.2.0</org.springframework.boot.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${org.slf4j.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -57,7 +68,7 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>2.0.20</version>
+            <version>${org.slf4j.version}</version>
         </dependency>
         <dependency>
             <groupId>ch.qos.logback</groupId>

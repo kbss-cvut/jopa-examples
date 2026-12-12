@@ -154,7 +154,7 @@ public class Example {
 
         final Accident result = em.find(Accident.class, accident.getUri(), descriptor);
         assertNotNull(result);
-        assertNull(result.getFlightsAffected());
+        assertTrue(result.getFlightsAffected().isEmpty());
         System.out.println("Instance read from the accidents context (notice the missing affected flights): " + result);
     }
 

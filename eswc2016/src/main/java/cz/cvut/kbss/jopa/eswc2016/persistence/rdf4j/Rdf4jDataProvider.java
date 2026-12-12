@@ -19,6 +19,7 @@ package cz.cvut.kbss.jopa.eswc2016.persistence.rdf4j;
 
 import cz.cvut.kbss.jopa.model.EntityManager;
 import cz.cvut.kbss.jopa.model.EntityManagerFactory;
+import jakarta.annotation.PostConstruct;
 import org.eclipse.rdf4j.repository.Repository;
 import org.eclipse.rdf4j.repository.RepositoryException;
 import org.eclipse.rdf4j.repository.config.RepositoryConfigException;
@@ -31,8 +32,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
-
-import javax.annotation.PostConstruct;
 
 @Configuration
 @PropertySource("classpath:rdf4j.properties")

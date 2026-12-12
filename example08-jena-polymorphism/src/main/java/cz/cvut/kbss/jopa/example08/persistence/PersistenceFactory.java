@@ -43,14 +43,12 @@ public class PersistenceFactory {
     private static final Logger LOG = LoggerFactory.getLogger(PersistenceFactory.class);
 
     private final Environment environment;
-    private final SchemaExporter schemaExporter;
 
     private EntityManagerFactory emf;
 
     @Autowired
-    public PersistenceFactory(Environment environment, SchemaExporter schemaExporter) {
+    public PersistenceFactory(Environment environment) {
         this.environment = environment;
-        this.schemaExporter = schemaExporter;
     }
 
     @PostConstruct
@@ -58,7 +56,6 @@ public class PersistenceFactory {
         final String repoPath = environment.getProperty("repositoryUrl");
         final String repoType = environment.getProperty("repository.type");
         LOG.info("Using repository path: {}.", repoPath);
-        schemaExporter.exportSchema();
 
         final Map<String, String> props = new HashMap<>();
         // Here we set up basic storage access properties - driver class, physical location of the storage

@@ -19,6 +19,7 @@ package cz.cvut.kbss.jopa.eswc2016.persistence.owlapi;
 
 import cz.cvut.kbss.jopa.model.EntityManager;
 import cz.cvut.kbss.jopa.model.EntityManagerFactory;
+import jakarta.annotation.PostConstruct;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.model.*;
 import org.slf4j.Logger;
@@ -29,7 +30,6 @@ import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
 import java.io.ByteArrayOutputStream;
 
 @Component
@@ -84,16 +84,13 @@ public class OwlapiDataProvider {
     /**
      * Force JOPA to initialize the storage so that we don't have to initialize it ourselves.
      * <p/>
-     * If we were to initialize the storage, we would have to create appropriate {@link
-     * org.openrdf.repository.config.RepositoryConfig} for the repo, so we rather let JOPA do it for us.
+     * If we were to initialize the storage, we would have to create appropriate
+     * {@link org.eclipse.rdf4j.repository.config.RepositoryConfig} for the repo, so we rather let JOPA do it for us.
      */
     private void forceRepoInitialization() {
-        final EntityManager em = emf.createEntityManager();
-        try {
+        try (EntityManager em = emf.createEntityManager()) {
             // The URI doesn't matter, we just need to trigger repository connection initialization
             em.createNativeQuery("ASK { ?x a <http://example.org> . }", Boolean.class).getSingleResult();
-        } finally {
-            em.close();
         }
     }
 }

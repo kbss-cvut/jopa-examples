@@ -19,8 +19,8 @@ package cz.cvut.kbss.jopa.eswc2016.config;
 
 import cz.cvut.kbss.jopa.eswc2016.util.ConfigParam;
 import cz.cvut.kbss.jopa.eswc2016.util.RepositoryType;
+import jakarta.annotation.PostConstruct;
 
-import javax.annotation.PostConstruct;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

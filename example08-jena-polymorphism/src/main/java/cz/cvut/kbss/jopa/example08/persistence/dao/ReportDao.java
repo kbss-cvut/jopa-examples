@@ -63,7 +63,7 @@ public class ReportDao {
                     .of(em.createNativeQuery("SELECT ?x WHERE { ?x a ?type ; ?hasKey ?key . }", AbstractReport.class)
                           .setParameter("type", URI.create(Vocabulary.C_REPORT))
                           .setParameter("hasKey", URI.create(Vocabulary.P_KEY))
-                          .setParameter("key", key, "en").getSingleResult());
+                          .setParameter("key", key).getSingleResult());
         } catch (NoResultException e) {
             return Optional.empty();
         }

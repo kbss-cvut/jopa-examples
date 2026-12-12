@@ -24,9 +24,9 @@ import cz.cvut.kbss.jopa.exceptions.NoResultException;
 import cz.cvut.kbss.jopa.model.EntityManager;
 import cz.cvut.kbss.jopa.model.EntityManagerFactory;
 import cz.cvut.kbss.jopa.model.descriptors.EntityDescriptor;
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Repository;
 
-import javax.annotation.PostConstruct;
 import java.net.URI;
 import java.util.List;
 import java.util.Objects;
@@ -61,11 +61,8 @@ public class PersonDao extends BaseDao<Person> {
     public Person findByUsername(String username) {
         Objects.requireNonNull(username);
 
-        final EntityManager em = entityManager();
-        try {
+        try (EntityManager em = entityManager()) {
             return findByUsername(username, em);
-        } finally {
-            em.close();
         }
     }
 
@@ -88,8 +85,7 @@ public class PersonDao extends BaseDao<Person> {
     protected void initDefaultPerson() {
         final List<EntityManagerFactory> emfs = getAllEntityManagerFactories();
         for (EntityManagerFactory emf : emfs) {
-            final EntityManager em = emf.createEntityManager();
-            try {
+            try (EntityManager em = emf.createEntityManager()) {
                 Person defaultUser = findByUsername(Constants.USERNAME, em);
                 if (defaultUser == null) {
                     defaultUser = new Person();
@@ -100,8 +96,6 @@ public class PersonDao extends BaseDao<Person> {
                     persist(defaultUser, em);
                     em.getTransaction().commit();
                 }
-            } finally {
-                em.close();
             }
         }
     }

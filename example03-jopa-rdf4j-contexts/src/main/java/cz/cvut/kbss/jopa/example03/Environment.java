@@ -28,7 +28,7 @@ public class Environment {
     static void deleteRepositoryIfExists(String path) {
         assert path != null;
 
-        final File repository = new File(path.substring("file:".length()));
+        final File repository = new File(path);
         if (repository.exists()) {
             try {
                 deleteDirectory(repository);
