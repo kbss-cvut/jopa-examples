@@ -6,7 +6,7 @@
 
     <groupId>cz.cvut.kbss.jopa</groupId>
     <artifactId>jopa-examples-parent</artifactId>
-    <version>2.12.3</version>
+    <version>3.1.0</version>
     <modules>
         <module>example01-jopa-rdf4j-owl2java</module>
         <module>example02-jopa-owlapi</module>
