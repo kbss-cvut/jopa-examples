@@ -62,5 +62,5 @@ All the examples are written in Java and built using [Maven](https://maven.apach
 supports [Gradle](https://gradle.org/)).
 To run them, the following is required:
 
-- Java 17 or later
+- Java 25 or later
 - Apache Maven 3.x
